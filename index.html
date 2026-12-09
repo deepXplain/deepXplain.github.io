@@ -1,344 +1,525 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeepXplain 2025</title>
-  <!-- Adicionar Bootstrap CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-<body class="sticky-bottom-footer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2nd Explainable Deep Neural Networks for Trustworthy AI — DeepXplain 2027, IJCNN 2027.">
+  <meta name="theme-color" content="#101b35">
+  <meta property="og:title" content="DeepXplain 2027 | IJCNN">
+  <meta property="og:description" content="2nd Explainable Deep Neural Networks for Trustworthy AI">
+  <title>DeepXplain 2027 | IJCNN</title>
 
- <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navbar Centered</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    .navbar-nav {
+    :root {
+      --navy: #101b35;
+      --navy-2: #172747;
+      --purple: #7667e8;
+      --teal: #36c5bd;
+      --ink: #182238;
+      --muted: #65718a;
+      --line: #e6eaf2;
+      --surface: #f5f7fb;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(16, 27, 53, .10);
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(230,234,242,.9);
+    }
+    .nav-wrap {
+      min-height: 76px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      text-decoration: none;
+      font: 800 1.25rem "Manrope", sans-serif;
+      letter-spacing: -.06em;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a {
+      color: #4e5a72;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-links .nav-cta {
+      padding: 10px 17px;
+      color: white;
+      background: var(--navy);
+      border-radius: 999px;
+    }
+    .nav-links .nav-cta:hover { color: white; background: var(--purple); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: 700 .9rem "DM Sans", sans-serif;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(ellipse at 82% 15%, rgba(118,103,232,.48), transparent 34%),
+        radial-gradient(ellipse at 12% 92%, rgba(54,197,189,.22), transparent 35%),
+        linear-gradient(120deg, #0d1830 0%, #172747 58%, #20265a 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 570px; height: 570px; right: -150px; top: -280px; }
+    .hero::after { width: 390px; height: 390px; right: -55px; top: -190px; }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 104px 0 94px;
+      max-width: 850px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: #d8dcff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(54,197,189,.13);
+    }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.18; }
+    h1 {
+      max-width: 850px;
+      margin: 27px 0 20px;
+      font-size: clamp(2.65rem, 6vw, 5.2rem);
+      letter-spacing: -.065em;
+      font-weight: 800;
+    }
+    h1 .accent {
+      color: #a9a0ff;
+      background: linear-gradient(90deg, #b7adff, #67ded4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      max-width: 700px;
+      margin: 0;
+      color: #d2d9e9;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 26px;
+      margin-top: 31px;
+      color: #e5e9f4;
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 9px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 35px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      width: 100%;
+      min-height: 48px;
+      padding: 12px 21px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .92rem;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--teal); color: #10253a; }
+    .button-primary:hover { background: #6de0d8; }
+    .button-secondary { border: 1px solid rgba(255,255,255,.35); color: white; }
+    .button-secondary:hover { background: rgba(255,255,255,.10); }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-kicker {
+      margin: 0 0 11px;
+      color: var(--purple);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      max-width: 760px;
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.055em;
+    }
+    .section-intro { max-width: 790px; color: var(--muted); font-size: 1.04rem; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .focus-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #f8f9ff, #f1fbfa);
+    }
+    .focus-panel h3 { margin: 0 0 15px; font-size: 1.12rem; color: var(--navy); }
+    .focus-panel p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    .soft-section { background: var(--surface); }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 35px;
+    }
+    .topic-card {
+      min-height: 150px;
+      padding: 23px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      box-shadow: 0 5px 20px rgba(16,27,53,.035);
+    }
+    .topic-number {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--purple);
+      font: 800 .78rem "Manrope", sans-serif;
+      letter-spacing: .1em;
+    }
+    .topic-card h3 { margin: 0; color: var(--navy); font-size: 1.03rem; line-height: 1.45; }
+
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+    .date-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: white;
+    }
+    .date-card .date-label {
+      color: var(--purple);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .date-card h3 { margin: 9px 0 0; color: var(--navy); font-size: 1.15rem; }
+    .date-card p { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .date-note { margin-top: 18px; color: var(--muted); font-size: .88rem; }
+
+    .submission-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 39px;
+      border-radius: var(--radius);
+      color: white;
+      background: linear-gradient(115deg, var(--navy), #292d68);
+      box-shadow: var(--shadow);
+    }
+    .submission-panel h2 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.04em; }
+    .submission-panel p { max-width: 650px; margin: 0; color: #d2d9e9; }
+
+    .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .person-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+    .person-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); }
+    .person-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .placeholder-note {
+      margin-top: 20px;
+      padding: 14px 17px;
+      border-left: 3px solid var(--teal);
+      background: #f0fbfa;
+      color: #526278;
+      font-size: .9rem;
+    }
+
+    .venue-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .venue-box h3 { margin: 0 0 8px; color: var(--navy); }
+    .venue-box p { margin: 0; color: var(--muted); }
+    .text-link { color: var(--purple); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+    footer {
+      padding: 30px 0;
+      color: #aeb9cc;
+      background: #0d172c;
+      font-size: .88rem;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { color: #d8dcff; text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .8rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .topic-grid, .committee-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        padding: 14px 22px 22px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 16px 24px rgba(16,27,53,.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; font-size: .94rem; }
+      .nav-links .nav-cta { text-align: center; margin-top: 8px; padding: 11px 16px; }
+      .hero-inner { padding: 78px 0 75px; }
+      section { padding: 66px 0; }
+      .topic-grid, .dates-grid, .committee-grid { grid-template-columns: 1fr; }
+      .submission-panel, .venue-box { align-items: flex-start; flex-direction: column; padding: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
-<body>
-  <!-- Header -->
-  <header>
-    <!-- Nav Bar -->
-    <nav id="navbar" class="navbar navbar-light navbar-expand-sm sticky-top bg-light">
-      <div class="container">
-        <!-- Navbar Brand -->
-        <a class="navbar-brand" href="#"></a>
 
-        <!-- Navbar Toggle -->
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <!-- Navbar Links -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav mx-auto">
-            <li class="nav-item active">
-              <a class="nav-link" href="#about">Home <span class="sr-only">(current)</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#program">Program</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#cfp">Call For Papers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#dates">Important Dates</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#organization">Organization</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#acceptedpapers">Accepted Papers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#proceedings">Proceedings</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#venue">Venue</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
+<body id="top">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="DeepXplain home">Deep<span>X</span>plain<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#dates">Important dates</a>
+        <a href="#submission">Submission</a>
+        <a href="#organization">Organization</a>
+        <a class="nav-cta" href="#submission">Submit a paper</a>
+      </nav>
+    </div>
   </header>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="eyebrow">IJCNN 2027 · Special Session</div>
+        <h1 id="hero-title">Explainable Deep Neural Networks for <span class="accent">Trustworthy AI</span></h1>
+        <p class="hero-subtitle">The 2nd Explainable Deep Neural Networks for Trustworthy AI special session brings together researchers advancing explainability, interpretability, and trustworthy machine learning.</p>
+        <div class="hero-meta">
+          <span>◈ DeepXplain 2027</span>
+          <span>◈ International Joint Conference on Neural Networks</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#submission">Call for Papers</a>
+          <a class="button button-secondary" href="#dates">Important Dates</a>
+        </div>
+      </div>
+    </section>
 
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="section-kicker">About the session</p>
+          <h2 class="section-heading">Making neural networks more transparent, reliable, and accountable.</h2>
+          <p class="section-intro">Deep neural networks have achieved remarkable performance across domains, but their complexity can make their decisions difficult to understand, evaluate, and trust. Explainability and interpretability are essential to developing AI systems that are not only effective, but also transparent and responsible.</p>
+          <p class="section-intro">DeepXplain 2027 aims to bring together researchers and practitioners working on methods, tools, evaluations, and applications for explainable deep learning and Trustworthy AI. The session welcomes contributions spanning theoretical foundations, practical methods, and interdisciplinary perspectives.</p>
+        </div>
+        <aside class="focus-panel">
+          <h3>What we aim to advance</h3>
+          <p>Rigorous explainability methods, intrinsically interpretable models, meaningful evaluation, and the responsible use of deep learning in real-world settings.</p>
+        </aside>
+      </div>
+    </section>
 
+    <section class="soft-section" id="topics">
+      <div class="container">
+        <p class="section-kicker">Call for papers</p>
+        <h2 class="section-heading">Topics of interest</h2>
+        <p class="section-intro">We invite original contributions on explainable and interpretable deep neural networks, including (but not limited to) the following topics.</p>
+        <div class="topic-grid">
+          <article class="topic-card"><span class="topic-number">01</span><h3>Post-hoc explanation methods, including SHAP, LIME, and Grad-CAM</h3></article>
+          <article class="topic-card"><span class="topic-number">02</span><h3>Self-explaining and intrinsically interpretable neural architectures</h3></article>
+          <article class="topic-card"><span class="topic-number">03</span><h3>Interpretability of transformers and large language models</h3></article>
+          <article class="topic-card"><span class="topic-number">04</span><h3>Mechanistic interpretability and representation analysis</h3></article>
+          <article class="topic-card"><span class="topic-number">05</span><h3>Explainability, fairness, robustness, and bias mitigation</h3></article>
+          <article class="topic-card"><span class="topic-number">06</span><h3>Counterfactual explanations and causal approaches</h3></article>
+          <article class="topic-card"><span class="topic-number">07</span><h3>Metrics, benchmarks, and evaluation of explanations</h3></article>
+          <article class="topic-card"><span class="topic-number">08</span><h3>Explainable AI for NLP, computer vision, and multimodal systems</h3></article>
+          <article class="topic-card"><span class="topic-number">09</span><h3>Trustworthy AI in high-impact and safety-critical applications</h3></article>
+        </div>
+      </div>
+    </section>
 
-  <!-- Adicionar Bootstrap JS -->
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
- <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <section id="dates">
+      <div class="container">
+        <p class="section-kicker">Plan your submission</p>
+        <h2 class="section-heading">Important dates</h2>
+        <p class="section-intro">Please check this page for updates to the submission and review schedule.</p>
+        <div class="dates-grid">
+          <article class="date-card"><span class="date-label">Submission</span><h3>To be announced</h3><p>Paper submission deadline</p></article>
+          <article class="date-card"><span class="date-label">Notification</span><h3>To be announced</h3><p>Acceptance notification</p></article>
+          <article class="date-card"><span class="date-label">Camera-ready</span><h3>To be announced</h3><p>Final paper deadline</p></article>
+        </div>
+        <p class="date-note">All deadlines and time zones will be confirmed in the official IJCNN 2027 submission instructions.</p>
+      </div>
+    </section>
 
-<!-- Adicione o seguinte CSS no seu arquivo de estilos -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction</title>
-    <style>
-        body {
-            margin: 100px; /* Define a margem de todo o corpo da página */
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-        h4 {
-            margin-bottom: 10px; /* Espaço abaixo do título */
-        }
-        p {
-            margin-left:  80px; /* Define margem apenas à esquerda */
-            margin-right: 80px; /* Define margem apenas à direita */
-            text-align: justify; /* Justifica o texto */
-        }
-        a {
-            color: blue;
-            text-decoration: underline;
-        }
-    </style>
+    <section class="soft-section" id="submission">
+      <div class="container">
+        <div class="submission-panel">
+          <div>
+            <p class="section-kicker" style="color:#9f96ff">Contribute to DeepXplain 2027</p>
+            <h2>We look forward to your contributions.</h2>
+            <p>Submission instructions, paper format, review policy, and the submission-system link will be published here once confirmed by the conference.</p>
+          </div>
+          <!-- Replace # with the official submission URL when available. -->
+          <a class="button button-primary" href="mailto:deepxplain.organizers@example.com?subject=DeepXplain%202027%20submission%20inquiry">Contact organizers</a>
+        </div>
+        <div style="margin-top:30px">
+          <h3 style="color:var(--navy)">Submission guidelines</h3>
+          <p class="section-intro">Please follow the official IJCNN 2027 author instructions for formatting, page limits, anonymization, and submission. The exact special-session selection procedure and submission link will be added here when available.</p>
+        </div>
+      </div>
+    </section>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Change Color</title>
-    <style>
-        body {
-            margin: 20px;
-            font-family: Arial, sans-serif;
-        }
-        h4 {
-          color: #800000;
-          }
-    </style>
-</head>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Centered Header</title>
-  <style>
-    h6 {
-      text-align: center; /* Centraliza o texto dentro do h4 */
-    }
-  </style>
-</head>
-  <style>
-    ul {
-        margin: 40px;
-    }
-</style>
+    <section id="organization">
+      <div class="container">
+        <p class="section-kicker">People behind the session</p>
+        <h2 class="section-heading">Organization</h2>
+        <p class="section-intro">The organizing and program committees will be listed here.</p>
+        <h3 style="margin-top:34px;color:var(--navy)">Organizing committee</h3>
+        <div class="committee-grid">
+          <!-- Add confirmed 2027 organizers and institutional affiliations here. -->
+          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
+          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
+          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
+        </div>
+        <div class="placeholder-note">Committee names and affiliations are placeholders. Replace them with the confirmed 2027 organizing committee before publishing.</div>
+        <h3 style="margin-top:38px;color:var(--navy)">Program committee</h3>
+        <p class="section-intro">The program committee will be announced soon.</p>
+      </div>
+    </section>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Announcement</title>
-    <style>
-        .announcement {
-            text-align: left;
-            color: #800000;
-        }
-  
-    </style>
-</head>
+    <section class="soft-section" id="venue">
+      <div class="container">
+        <p class="section-kicker">Conference information</p>
+        <h2 class="section-heading">Venue</h2>
+        <div class="venue-box">
+          <div>
+            <h3>International Joint Conference on Neural Networks (IJCNN 2027)</h3>
+            <p>Venue and travel information will be announced by the conference organizers.</p>
+          </div>
+          <a class="text-link" href="https://ijcnn.org/2027" target="_blank" rel="noopener noreferrer">Visit the IJCNN 2027 website ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2027 DeepXplain Organizers</span>
+      <span>Special Session at <a href="https://ijcnn.org/2027" target="_blank" rel="noopener noreferrer">IJCNN 2027</a></span>
+    </div>
+  </footer>
 
- 
-<head>
-    <base href=".">
-    <link rel="shortcut icon" type="image/png" href="img/logo-deepxplain.png"/>
-    <link rel="stylesheet" type="text/css" media="all" href="assets/main.css"/>
-    <meta charset="utf-8">
-    <meta name="description" content="IJCNN 2025 Special Session on Explainable Deep Neural Networks for Responsible AI: Post-Hoc and Self-Explaining Approaches (DeepXplain 2025)">
-    <meta name="resource-type" content="document">
-    <meta name="distribution" content="global">
-    <meta name="KeyWords" content="Deep Learning, Responsible AI, Interpretability and Explainability, Artificial Intelligence">
-    <!-- <meta name="google-site-verification" content="PmOT4QwF1x9TSSKYFg6if9CR_TojuEk8pFDffRgdfns"> -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta property="og:title" content="IJCNN 2025 Special Session on Explainable Deep Neural Networks for Responsible AI: Post-Hoc and Self-Explaining Approaches (DeepXplain 2025)">
-    <meta property="og:description" content="In this Special Session, we invite the research community in quantum information science and machine learning to submit works related to the integration of quantum computing with machine learning.">
-    
-  
-    <title>IJCNN 2025 Special Session on Explainable Deep Neural Networks for Responsible AI: Post-Hoc and Self-Explaining Approaches (DeepXplain 2025)</title> 
-</head>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
 
-<body>
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
 
-    <div class="banner" style="text-align: center;">
-        <img src="img/deepxplain-logo.png" alt="Special Session Banner" style="width: 50%">
-        <!-- <div class="top-center"> -->
-        <!--    <span class="title1">IJCNN Special Session on </span> <br> -->
-        <!--    <span class="title2">Explainable Deep Neural Networks for Responsible AI</span> <br> -->
-        <!--    <span class="title2">Post-Hoc and Self-Explaining Approaches </span> <br> -->
-        <!--    <span class="title3">(DeepXplain 2025)</span> <br> -->
-        <!--    <span class="year">2025</span> <br> -->
-</div>
-    
-    <h6>Co-located with <a target="_blank", text-align: center, href="https://2025.ijcnn.org/">International Joint Conference on Neural Networks (IJCNN 2025)</a> Roma, Italy</h6>
-
-<hr> </hr>  
-    <h4>Introduction</h4>
-  <font size="3">
-    <p> The adoption of Deep Neural Networks (DNNs)—e.g., CNNs, GANs, RNNs, LSTMs, and LLMs — in critical domains such as healthcare, governance, misinformation, 
-      and hate speech detection has created an unprecedented demand for high-performance and interpretable models. Despite their success, the opaque nature of DNNs 
-      undermines user trust and raises ethical concerns, especially in sensitive applications. The need for Explainable Artificial Intelligence (XAI) methods has 
-      never been more pressing, and both post-hoc and self-explaining approaches hold promise in addressing this challenge. <b>The IJCNN 2025 Special Session on
-      Explainable Deep Neural Networks for Responsible AI: Post-Hoc and Self-Explaining Approaches (DeepXplain 2025)</b> aims to bring together researchers in 
-      Natural Language Processing (NLP), Computer Vision (CV), Machine Learning (ML), Explainable IA (XAI), Ethics, and practitioners. This session aims to explore 
-      innovative methodologies that enhance the interpretability of Deep Neural Networks (DNNs), address fairness and bias mitigation, and maintain predictive accuracy.
-     </p>
-    <p>  <b>Specific areas of focus include:</b> (i) post-hoc techniques (e.g., SHAP, LIME, Grad-CAM), (ii) self-explaining neural network architectures (e.g., feature saliency, attention mechanisms, 
-      prototype networks, and SENNs [Self-Explaining Neural Networks]), and (iii) discussions, methods, or interdisciplinary evaluations of DNN-based AI systems that use interpretability to address fairness, trust, and social impact.
-    </p>
-  </font>
-  
-<hr> </hr> 
-    <h4 id="cfp">Call For Papers</h4>
-  
-  <h5>Topics</h5>
-  <font size="3">
-    <p>In this special session, we aim to foster interdisciplinary collaboration, promote the ethical design of DNN-based AI systems, and encourage the development of benchmarks and datasets 
-      for explainability and fairness research. Our goal is to advance both post-hoc and intrinsic interpretability approaches, bridging the gap between the high performance of deep neural networks 
-      and their transparency. By doing so, we seek to enhance human trust in these models and mitigate the risks of negative social impacts. Topics of interest include, but are not limited to:
-    </p>
-        <ul>
-            <li>Theoretical and practical advances in post-hoc explanation methods (LIME, SHAP, Grad-CAM) for DNNs.  </li>
-            <li>Development of inherently interpretable architectures utilizing self-explaining mechanisms, such as attention-based models, prototype networks, and SENNs.</li>
-            <li>Post-hoc and self-explaining methods for transformer-based architectures (e.g., BERT, GPT, T5, etc.).</li>
-            <li>Post-hoc and self-explaining methods focused on Large Language Models (LLMs).</li>
-            <li>Studies on the evaluation of explainable methods to address bias in DNN-based models.</li>
-            <li>Counterfactual explainable approaches in DNNs.</li>
-            <li>Application-driven insights, particularly in Natural Language Processing and Computer Vision.</li>
-            <li>Ethical evaluations of DNN-based models using explainability to mitigate bias and negative societal impact.</li>
-            <li>Methods, metrics, and methodologies for improving interpretability and fairness in DNNs.</li>
-            <li>Benchmark datasets and methods for explainability and interpretability in DNNs.</li>
-            <li>Explainable AI in critical applications: healthcare, governance, misinformation, hate speech detection, etc.</li>
-            <li>Metrics and methodologies for evaluating interpretability and fairness in DNNs.</li>
-        </ul>
-    <p>The list above is by no means exhaustive, as the aim is to foster the debate around all aspects of the suggested integration.</p>
-  </font>
-  
-<hr> </hr>
-    <h4>Submission</h4>
-    <h5>Guidelines</h5>
- <font size="3">
-    <p>Papers should be formatted according to the <a target="_blank" href="https://2025.ijcnn.org/authors/initial-author-instructions">IJCNN-2025 formatting guidelines</a> and 
-        submitted as a single PDF file. We welcome submissions across the full spectrum of theoretical and practical work 
-        including research ideas, methods, tools, simulations, applications or demos, practical evaluations, and position papers and surveys. 
-        All papers will be peer-reviewed in a <em>double-blind</em> process and assessed based on their novelty, technical quality, potential 
-        impact, clarity, and reproducibility (when applicable). Special Session submissions will be handled by EDAS; <strong>the submission link is as follows</strong>: 
-        <a href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FConference%2FRecent" target="_blank">https://edas.info/N31614</a> Please select the respective special session title 
-        "<strong>Explainable Deep Neural Networks for Responsible AI: Post-Hoc and Self-Explaining Approaches (DeepXplain 2025)</strong>" under the list of research topics 
-        in the submission system.</p>
-  </font>
-<hr> </hr> 
-    <h4 id="dates">Important Dates</h4>
-   <font size="3">
-    <ul>
-    <div class="announcement">
-      <li><b>Jan 30, 2025</b>: New Paper Submission Due Date (<a href="https://cmt3.research.microsoft.com/IJCNN2025/" target="_blank">Submission link</a>)</li>
-      <li><b>Mar 31, 2025</b>: Notification of Paper Acceptance</li>
-      <li><b>May 1, 2025</b>: Camera-ready Papers Due</li>
-    </div> 
-    <li><b>June 30 - July 5</b>, 2025: Conference Date</li>
-    </ul> 
-    <p><em><u>Note</u></em>: All deadlines are AoE <a href="https://time.is/Anywhere_on_Earth" target="_blank">(Anywhere on Earth)</a>.</p>
-  </font>
-<hr> </hr> 
-    <h4 id="proceedings">Proceedings</h4>
- <font size="3">
-    <p>The accepted papers will appear on the Special Session website and are included in the IJCNN conference proceedings.</p>
- </font>
-<hr> </hr> 
-    <h4 id="acceptedpapers">Accepted Papers</h4>
-     <font size="3">  
-   <ul>
-        <li><strong>AttentionDefense: Leveraging System Prompt Attention for Explainable Defense Against Novel Jailbreaks</strong>, Charlotte Siska and Anush Sankaran</li>
-        <li><strong>Intersectional Bias Quantification in Facial Image Processing with Pre-Trained ImageNet Classifiers</strong>, Valerie Krug, Florian Röhrbein and Sebastian Stober
-        <li><strong>Segmentation and Smoothing Affect Explanation Quality More Than the Choice of Perturbation-based XAI Method for Image Explanations</strong>, Gustav Grund Pihlgren, Kary Främling</li>
-        <li><strong>DLBacktrace: Model Agnostic Explainability for any Deep Learning Model</strong>, Vinay Kumar Sankarapu, Chintan Chitroda, Pratinav Seth and Neeraj Singh</li> 
-        <li><strong>Muppet: a modular and constructive decomposition for perturbation-based explanation methods</strong>, Quentin Ferré, Ismail Bachchar, Hakima Arroubat, Aziz Jedidi, Youssef Achenchabe and Antoine Bonnefoy</li>
-        <li><strong>How can we trust opaque systems? Three criteria for robust explanations in XAI</strong>, Annika Schuster and Florian J. Boge</li> 
-        <li><strong>Saliency Map Explainability for Breast Ultrasounds</strong>, Joao Vitor Santillo, Fernando Pereira dos Santos</li> 
-       
-    </ul> 
-  </font> 
-
-<hr> </hr> 
-    <h4 id="program">Special Session Program</h4>
-    
-    <h5>Wednesday, July 02</h5>
-    <h5>15:00--16:30</h5>
-    <h5>Room: C109</h5>
-    <font size="3"> 
-       <ul>
-        <li><b>15:00 Segmentation and Smoothing Affect Explanation Quality More Than the Choice of Perturbation-based XAI Method for Image Explanations.</b> Gustav Grund Pihlgren, Kary Främling</li>
-        <li><b>15:18 Muppet: a modular and constructive decomposition for perturbation-based explanation methods.</b> Quentin Ferré, Ismail Bachchar, Hakima Arroubat, Aziz Jedidi, Youssef Achenchabe, Antoine Bonnefoy</li>
-        <li><b>15:36 Intersectional Bias Quantification in Facial Image Processing with Pre-Trained ImageNet Classifiers.</b> Valerie Krug, Florian Röhrbein, Sebastian Stober</li>
-        <li><b>15:54 Saliency Map Explainability for Breast Ultrasounds.</b> Joao Vitor Santillo, Fernando Pereira dos Santos</li>
-        <li><b>16:12 Visual Analytics for Explainable AI with Spatio-Temporal Data: A Comparative Study.</b> Roberto Corizzo, Alex Godwin, Massimiliano Altieri, Michelangelo Ceci</li>
-       </ul> 
-    </font>
- 
-<hr> </hr> 
-    <h4 id="organization">Organization</h4>
-  
-  <h5>Organizing Committee</h5>
-   <font size="3">  
-   <ul>
-        <li><strong><a href="https://franciellevargas.github.io/">Francielle Vargas</a></strong>, University of São Paulo, Brazil</li>
-        <li><strong><a href="https://sites.icmc.usp.br/rafrance/">Roseli Romero</a></strong>, University of São Paulo, Brazil</li>
-        <li><strong><a href="https://www.jacksonptrager.com/">Jackson Trager</a></strong>, University of Southern California, USA</li>
-        
-    </ul> 
-  </font>
-  
-  <h5>Program Committee</h5>
-  <font size="3">  
-   <ul>
-        <li><strong><a href="https://exascale.info/members/alisa-smirnova/">Alisa Smirnova</a></strong>, Université de Fribourg, Switzerland</li>
-        <li><strong><a href="https://www.linkedin.com/in/ajayvallabkrishnanprabhakaran/">Ajay Vallab</a></strong>, Meta, USA</li>
-        <li><strong><a href="https://www.linkedin.com/in/ajayvallabkrishnanprabhakaran/">Aline Paes</a></strong>, Federal Fluminense University, Brazil</li>
-        <li><strong><a href="https://www.pnnl.gov/people/ellyn-ayton">Ellyn Ayton</a></strong>, Portland State University, USA</li>
-        <li><strong><a href="https://www.inf.ufrgs.br/~prestes/site/Welcome.html">Edison Prestes</a></strong>, Federal University of Rio Grande do Sul, Brazil</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=agANVQoAAAAJ&hl=en"> Jinwei Xing </a></strong>, Google, USA</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=xcu5uosAAAAJ"> Ellyn Ayton </a></strong>, Pacific Northwest National Laboratory, USA</li>
-        <li><strong><a href="https://www.researchgate.net/profile/Maira-Lira-2"> Maira Lira </a></strong>, Federal University of Pernambuco, Brazil</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=SUU9998AAAAJ">  Marco Huber </a></strong>, University of Stuttgart, Germany</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=hHqaacIAAAAJ"> Liyuan Gao</a></strong>, Texas Tech University, USA</li>
-        <li><strong><a href="https://www.linkedin.com/in/lenayingli/">Ying Li</a></strong>, Meta, USA</li>
-        <li><strong><a href="https://www.fmorenovr.com/">Felipe Moreno</a></strong>, FGV, Brazil</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=Qe685VcAAAAJ&hl=pt-BR">Willian Oliveira</a></strong>, Federal University of Pernambuco, Brazil</li>
-        <li><strong><a href="https://scholar.google.com/citations?hl=pt&user=kNp_e_8AAAAJ&hl">Caetano Ranieri </a></strong>, Paulista State University, Brazil</li>
-        <li><strong><a href="https://www.ime.usp.br/~mfinger/">Marcelo Finger</a></strong>, University of São Paulo, Brazil</li>
-        <li><strong><a href="https://scholar.google.com/citations?user=TuoyWi8AAAAJ&hl=ko">Bum Jun Kim</a></strong>, University of Tokyo, Japan</li>
-        <li><strong><a href="http://www.llf.cnrs.fr/fr/Gens/Martin">Philippe Martin</a></strong>, Université Paris Diderot, France</li>
-        <li><strong><a href="https://www.cs.montana.edu/sheppard/">John W. Sheppard</a></strong>, Montana State University, USA</li>
-        <li><strong><a href="https://sinaai.github.io/">Sina Bagheri Nezhad</a></strong>, Portland State University, USA</li>
-        <li><strong><a href="https://www.linkedin.com/in/sudharshan-reddy-tumkunta-3980451b/">Sudharshan Tumkunta</a></strong>, Meta, USA</li> 
-        <li><strong><a href="https://scholar.google.com/citations?user=2GH5rWkAAAAJ"> Xiuwen Liu</a></strong>, Florida State University, USA</li>  
-    </ul> 
-  </font>
-    
-<hr></hr> 
-    <h4 id="venue">Venue</h4>
-    
-    <p><a href="https://2025.ijcnn.org/travel/venue">How to Reach the Venue</a></p>
-
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1624.9213482198165!2d139.63484198878092!3d35.45868859316495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60185d91f264e855%3A0x90ab898535a197b3!2sPacifico%20Yokohama%20Conference%20Center!5e0!3m2!1sen!2sus!4v1701994394848!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <p><a href="#top">Go back to the top</a></p>
-
-    <footer>
-        &copy; Workshop Organizers
-        &nbsp;|&nbsp; Design by <a target="_blank" href="https://github.com/mikepierce">Francielle Vargas</a>
-        &nbsp;|&nbsp; Sponsored by <a target="_blank" href="https://2025.ijcnn.org/">IJCNN-2025</a>
-    </footer>
-
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
 </body>
 </html>
