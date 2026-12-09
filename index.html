@@ -290,10 +290,34 @@
       margin-top: 30px;
     }
     .person-card {
-      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 22px 25px;
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 18px;
       background: white;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .person-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(16,27,53,.09);
+    }
+    .person-photo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 17px;
+      overflow: hidden;
+      border: 4px solid #f0efff;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e8e5ff, #dff8f5);
+    }
+    .person-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
     }
     .person-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); }
     .person-card p { margin: 0; color: var(--muted); font-size: .9rem; }
@@ -473,9 +497,18 @@
         <h3 style="margin-top:34px;color:var(--navy)">Organizing committee</h3>
         <div class="committee-grid">
           <!-- Add confirmed 2027 organizers and institutional affiliations here. -->
-          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
-          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
-          <article class="person-card"><h3>Organizer name</h3><p>Institution · Country</p></article>
+          <article class="person-card">
+            <div class="person-photo"><img src="img/organizers/organizer-1.jpg" alt="Portrait of organizer 1" loading="lazy"></div>
+            <h3>Organizer name</h3><p>Institution · Country</p>
+          </article>
+          <article class="person-card">
+            <div class="person-photo"><img src="img/organizers/organizer-2.jpg" alt="Portrait of organizer 2" loading="lazy"></div>
+            <h3>Organizer name</h3><p>Institution · Country</p>
+          </article>
+          <article class="person-card">
+            <div class="person-photo"><img src="img/organizers/organizer-3.jpg" alt="Portrait of organizer 3" loading="lazy"></div>
+            <h3>Organizer name</h3><p>Institution · Country</p>
+          </article>
         </div>
         <div class="placeholder-note">Committee names and affiliations are placeholders. Replace them with the confirmed 2027 organizing committee before publishing.</div>
         <h3 style="margin-top:38px;color:var(--navy)">Program committee</h3>
