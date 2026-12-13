@@ -360,6 +360,203 @@
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     footer a { color: #d8dcff; text-decoration: none; }
 
+    /* ===== Submission section ===== */
+    .submission-section { background: var(--surface); }
+    .submission-hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      gap: 32px;
+      padding: clamp(36px, 6vw, 68px);
+      border-radius: var(--radius);
+      color: white;
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(118,103,232,.48), transparent 45%),
+        radial-gradient(ellipse at 65% 115%, rgba(54,197,189,.22), transparent 45%),
+        linear-gradient(120deg, #0d1830 0%, #172747 58%, #20265a 100%);
+      box-shadow: 0 30px 60px -30px rgba(16,27,53,.55);
+    }
+    .submission-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    }
+    .submission-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      color: #d8dcff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .submission-eyebrow::before {
+      content: "";
+      width: 7px; height: 7px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: sx-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes sx-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(54,197,189,.2); }
+      50%      { box-shadow: 0 0 0 9px rgba(54,197,189,0); }
+    }
+    .submission-hero h2 {
+      margin: 22px 0 10px;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+    .submission-lead {
+      margin: 0 0 16px;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      background: linear-gradient(90deg, #b7adff, #67ded4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .submission-description {
+      max-width: 52ch;
+      margin: 0 0 30px;
+      color: #d2d9e9;
+    }
+    .submission-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 12px 14px 12px 22px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #10253a;
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px -12px rgba(54,197,189,.8);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .submission-cta span {
+      display: grid;
+      place-items: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(16,37,58,.12);
+      transition: transform .25s ease;
+    }
+    .submission-cta:hover { transform: translateY(-2px); background: #6de0d8; }
+    .submission-cta:hover span { transform: rotate(45deg); }
+    .submission-cta:focus-visible,
+    .guideline-content a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .submission-decoration { display: flex; justify-content: flex-end; user-select: none; }
+    .submission-decoration span {
+      font: 800 clamp(8rem, 18vw, 15rem)/.8 "Manrope", sans-serif;
+      letter-spacing: -.07em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 75%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .guidelines-section { margin-top: clamp(56px, 8vw, 88px); }
+    .guidelines-heading { margin-bottom: 34px; }
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .guideline-item {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .guideline-item::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .guideline-item:hover {
+      transform: translateY(-5px);
+      border-color: transparent;
+      box-shadow: 0 22px 46px -24px rgba(16,27,53,.35);
+    }
+    .guideline-item:hover::before { transform: scaleX(1); }
+    .guideline-number {
+      display: grid;
+      place-items: center;
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: #f0efff;
+      color: var(--purple);
+      font: 800 1rem "Manrope", sans-serif;
+      transition: background .3s ease, color .3s ease;
+    }
+    .guideline-item:hover .guideline-number {
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      color: white;
+    }
+    .guideline-content { display: flex; flex-direction: column; flex: 1; }
+    .guideline-content h4 {
+      margin: 0 0 6px;
+      font: 700 1.2rem "Manrope", sans-serif;
+      letter-spacing: -.03em;
+      color: var(--navy);
+    }
+    .guideline-content p { margin: 0 0 18px; color: var(--muted); flex: 1; }
+    .guideline-content a {
+      align-self: flex-start;
+      color: var(--purple);
+      font-weight: 700;
+      font-size: .93rem;
+      text-decoration: none;
+      padding-bottom: 2px;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+      transition: background-size .3s ease;
+    }
+    .guideline-content a:hover { background-size: 100% 1.5px; }
+
+    @media (max-width: 700px) {
+      .submission-hero { grid-template-columns: 1fr; }
+      .submission-decoration {
+        position: absolute;
+        right: -10px; bottom: -20px;
+        z-index: -1;
+        opacity: .6;
+      }
+      .guidelines-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .submission-eyebrow::before { animation: none; }
+    }
+
     @media (max-width: 900px) {
       .nav-links { gap: 14px; }
       .nav-links a { font-size: .8rem; }
@@ -418,9 +615,8 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="eyebrow">IJCNN 2027 · Special Session</div>
-        <img
-          class="hero-banner"
-          <img src="img/deepxplain2027_banner.png"
+        <img class="hero-banner"
+             src="img/deepxplain2027_banner.png"
              alt="DeepXplain 2027 — 2nd Special Session at IJCNN 2027"
              style="width: 65%; height: auto;">
         <p class="hero-subtitle"></p>
@@ -596,100 +792,58 @@
           <article class="date-card"><span class="date-label">Camera-ready</span><h3>April 12, 2027</h3><p>Camera-ready deadline</p></article>
           <article class="date-card"><span class="date-label">Conferencia</span><h3>June 14–18, 2027</h3><p>Conference Date</p></article>
         </div>
-        <p class="date-note">All deadlines are AoE <a href="https://time.is/Anywhere_on_Earth" target="_blank">(Anywhere on Earth).</p>
+        <p class="date-note">All deadlines are AoE <a href="https://time.is/Anywhere_on_Earth" target="_blank">(Anywhere on Earth)</a>.</p>
       </div>
     </section>
 
-    
-     <!-- SUBMISSION -->
-      <section id="submission" class="submission-section">
-        <div class="container">
-          <!-- HERO -->
-          <div class="submission-hero">
-            <div class="submission-hero-content">
-              <span class="submission-eyebrow">
-                DEEPXPLAIN · CALL FOR PAPERS
-              </span>
-              <h2>Submission</h2>
-              <p class="submission-lead">
-                Share your research with us.
-              </p>
-              <p class="submission-description">
-                We invite submissions addressing explainability,
-                transparency, and trustworthy AI. Join us in
-                advancing research and discussion in this
-                important area.
-              </p>
-              <a href="YOUR_SUBMISSION_URL"
-                 class="submission-cta"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Submit your paper
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="submission-decoration" aria-hidden="true">
-              <span>01</span>
-            </div>
+    <!-- SUBMISSION -->
+    <section id="submission" class="submission-section">
+      <div class="container">
+        <div class="submission-hero">
+          <div class="submission-hero-content">
+            <span class="submission-eyebrow">DeepXplain · Call for papers</span>
+            <h2>Submission</h2>
+            <p class="submission-lead">Share your research with us.</p>
+            <p class="submission-description">
+              We invite submissions addressing explainability, transparency,
+              and trustworthy AI. Join us in advancing research and discussion
+              in this important area.
+            </p>
+            <a href="YOUR_SUBMISSION_URL" class="submission-cta" target="_blank" rel="noopener noreferrer">
+              Submit your paper <span aria-hidden="true">↗</span>
+            </a>
           </div>
-      
-          <!-- GUIDELINES -->
-          <div class="guidelines-section">
-            <div class="guidelines-heading">
-              <span class="guidelines-eyebrow">
-                SUBMISSION GUIDELINES
-              </span>
-              <h3>How to submit</h3>
-              <p>
-                Important information for authors and contributors.
-              </p>
-            </div>
-            <div class="guidelines-grid">
-              <!-- ITEM 01 -->
-              <article class="guideline-item">
-                <span class="guideline-number">01</span>
-                <div class="guideline-content">
-                  <h4>Paper format</h4>
-                  <p>
-                    Submission format and paper preparation
-                    guidelines.
-                  </p>
-                  <a href="Yhttps://ijcnn.org/2027/authors/initial-author-instructions">
-                    Learn more →
-                  </a>
-                </div>
-              </article>
-              <!-- ITEM 02 -->
-              <article class="guideline-item">
-                <span class="guideline-number">02</span>
-                <div class="guideline-content">
-                  <h4>Review process</h4>
-                  <p>
-                    Information about evaluation and reviewing.
-                  </p>
-                  <a href="https://ijcnn.org/2027/authors/initial-author-instructions">
-                    Learn more →
-                  </a>
-                </div>
-              </article>
-              <!-- ITEM 03 -->
-              <article class="guideline-item">
-                <span class="guideline-number">03</span>
-                <div class="guideline-content">
-                  <h4>Important dates</h4>
-                  <p>
-                    Submission deadlines and notification dates.
-                  </p>
-                  <a href="https://ijcnn.org/2027/authors/call-for-papers">
-                    View dates →
-                  </a>
-                </div>
-              </article>
-            </div>
+          <div class="submission-decoration" aria-hidden="true"><span>01</span></div>
+        </div>
+
+        <div class="guidelines-section">
+          <div class="guidelines-heading">
+            <p class="section-kicker">Submission guidelines</p>
+            <h3 class="section-heading">How to submit</h3>
+            <p class="section-intro">Important information for authors and contributors.</p>
+          </div>
+          <div class="guidelines-grid">
+            <article class="guideline-item">
+              <span class="guideline-number">01</span>
+              <div class="guideline-content">
+                <h4>Paper format</h4>
+                <p>Submission format and paper preparation guidelines.</p>
+                <a href="https://ijcnn.org/2027/authors/initial-author-instructions" target="_blank" rel="noopener noreferrer">Learn more →</a>
+              </div>
+            </article>
+            <article class="guideline-item">
+              <span class="guideline-number">02</span>
+              <div class="guideline-content">
+                <h4>Review process</h4>
+                <p>Information about evaluation and reviewing.</p>
+                <a href="https://ijcnn.org/2027/authors/initial-author-instructions" target="_blank" rel="noopener noreferrer">Learn more →</a>
+              </div>
+            </article>
           </div>
         </div>
-      </section>
-      
+      </div>
+    </section>
+
     <section id="organization">
       <div class="container">
         <p class="section-kicker">People behind the session</p>
@@ -759,14 +913,15 @@
             </h3>
             <p>Saarland University</p>
           </article>
-        
-       <div class="placeholder-note"></div>
+        </div>
+        <div class="placeholder-note"></div>
         <h3 style="margin-top:38px; color:var(--navy)">
           Program Committee
         </h3>
         <p class="section-intro">
           The program committee will be announced soon.
         </p>
+      </div>
     </section>
 
       <section id="past-editions">
