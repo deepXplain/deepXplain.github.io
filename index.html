@@ -601,248 +601,95 @@
     </section>
 
     
-    /* ==========================================
-       DEEPXPLAIN — SUBMISSION SECTION
-    ========================================== */
-    
-    #submission.submission-section {
-      display: block;
-      width: 100%;
-      padding: 100px 0;
-      background: #f7f8fc;
-      box-sizing: border-box;
-    }
-    
-    #submission .container {
-      width: min(100% - 40px, 1140px);
-      margin-left: auto;
-      margin-right: auto;
-    }
-    
-    /* HERO */
-    
-    #submission .submission-hero {
-      position: relative;
-      display: flex;
-      align-items: center;
-      min-height: 340px;
-      padding: 65px 72px;
-      overflow: hidden;
-      box-sizing: border-box;
-      border-radius: 18px;
-      background: #111c35;
-      color: #fff;
-    }
-    
-    #submission .submission-hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 680px;
-    }
-    
-    #submission .submission-eyebrow {
-      display: block;
-      margin-bottom: 22px;
-      color: #aaa2ff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-    
-    #submission .submission-hero h2 {
-      margin: 0 0 16px;
-      color: #fff;
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-      letter-spacing: -1.4px;
-    }
-    
-    #submission .submission-lead {
-      margin: 0 0 16px;
-      color: #d7d9ed;
-      font-size: 19px;
-      line-height: 1.5;
-      font-weight: 500;
-    }
-    
-    #submission .submission-description {
-      max-width: 590px;
-      margin: 0 0 28px;
-      color: #b9c1d3;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-    
-    /* SUBMISSION BUTTON */
-    
-    #submission .submission-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      padding: 14px 22px;
-      border-radius: 7px;
-      background: #9187f7;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 650;
-      text-decoration: none;
-      transition: background .2s ease, transform .2s ease;
-    }
-    
-    #submission .submission-cta:hover {
-      background: #a69eff;
-      transform: translateY(-2px);
-    }
-    
-    /* DECORATIVE NUMBER */
-    
-    #submission .submission-decoration {
-      position: absolute;
-      top: 50%;
-      right: 7%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      user-select: none;
-    }
-    
-    #submission .submission-decoration span {
-      color: rgba(255,255,255,.08);
-      font-size: 180px;
-      font-weight: 750;
-      letter-spacing: -14px;
-      line-height: 1;
-    }
-    
-    /* GUIDELINES */
-    
-    #submission .guidelines-section {
-      display: block;
-      padding: 65px 8px 10px;
-    }
-    
-    #submission .guidelines-heading {
-      margin-bottom: 35px;
-    }
-    
-    #submission .guidelines-eyebrow {
-      display: block;
-      margin-bottom: 12px;
-      color: #7770c9;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-    
-    #submission .guidelines-heading h3 {
-      margin: 0 0 8px;
-      color: #17233c;
-      font-size: 29px;
-      letter-spacing: -.7px;
-    }
-    
-    #submission .guidelines-heading p {
-      margin: 0;
-      color: #697386;
-      font-size: 15px;
-    }
-    
-    /* GUIDELINES GRID */
-    
-    #submission .guidelines-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-    }
-    
-    #submission .guideline-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      min-width: 0;
-      padding: 25px 0;
-      border-top: 1px solid #dfe3ed;
-    }
-    
-    #submission .guideline-number {
-      flex-shrink: 0;
-      color: #8d83e8;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    
-    #submission .guideline-item h4 {
-      margin: 0 0 12px;
-      color: #17233c;
-      font-size: 17px;
-    }
-    
-    #submission .guideline-item p {
-      margin: 0 0 13px;
-      color: #697386;
-      font-size: 14px;
-      line-height: 1.75;
-    }
-    
-    #submission .guideline-item a {
-      color: #7167c8;
-      font-size: 13px;
-      font-weight: 650;
-      text-decoration: none;
-    }
-    
-    #submission .guideline-item a:hover {
-      text-decoration: underline;
-    }
-    
-    #submission .guideline-item strong {
-      display: block;
-      color: #27344e;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    
-    /* TABLET AND MOBILE */
-    
-    @media (max-width: 768px) {
-    
-      #submission.submission-section {
-        padding: 65px 0;
-      }
-    
-      #submission .container {
-        width: min(100% - 32px, 100%);
-      }
-    
-      #submission .submission-hero {
-        min-height: auto;
-        padding: 42px 28px;
-      }
-    
-      #submission .submission-decoration {
-        right: -35px;
-        opacity: .5;
-      }
-    
-      #submission .submission-decoration span {
-        font-size: 110px;
-      }
-    
-      #submission .guidelines-section {
-        padding: 45px 0 10px;
-      }
-    
-      #submission .guidelines-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    
-      #submission .guideline-item {
-        padding: 22px 0;
-      }
-    }
-
+     <!-- SUBMISSION -->
+      <section id="submission" class="submission-section">
+        <div class="container">
+          <!-- HERO -->
+          <div class="submission-hero">
+            <div class="submission-hero-content">
+              <span class="submission-eyebrow">
+                DEEPXPLAIN · CALL FOR PAPERS
+              </span>
+              <h2>Submission</h2>
+              <p class="submission-lead">
+                Share your research with us.
+              </p>
+              <p class="submission-description">
+                We invite submissions addressing explainability,
+                transparency, and trustworthy AI. Join us in
+                advancing research and discussion in this
+                important area.
+              </p>
+              <a href="YOUR_SUBMISSION_URL"
+                 class="submission-cta"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Submit your paper
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="submission-decoration" aria-hidden="true">
+              <span>01</span>
+            </div>
+          </div>
+      
+          <!-- GUIDELINES -->
+          <div class="guidelines-section">
+            <div class="guidelines-heading">
+              <span class="guidelines-eyebrow">
+                SUBMISSION GUIDELINES
+              </span>
+              <h3>How to submit</h3>
+              <p>
+                Important information for authors and contributors.
+              </p>
+            </div>
+            <div class="guidelines-grid">
+              <!-- ITEM 01 -->
+              <article class="guideline-item">
+                <span class="guideline-number">01</span>
+                <div class="guideline-content">
+                  <h4>Paper format</h4>
+                  <p>
+                    Submission format and paper preparation
+                    guidelines.
+                  </p>
+                  <a href="YOUR_FORMAT_URL">
+                    Learn more →
+                  </a>
+                </div>
+              </article>
+              <!-- ITEM 02 -->
+              <article class="guideline-item">
+                <span class="guideline-number">02</span>
+                <div class="guideline-content">
+                  <h4>Review process</h4>
+                  <p>
+                    Information about evaluation and reviewing.
+                  </p>
+                  <a href="YOUR_REVIEW_URL">
+                    Learn more →
+                  </a>
+                </div>
+              </article>
+              <!-- ITEM 03 -->
+              <article class="guideline-item">
+                <span class="guideline-number">03</span>
+                <div class="guideline-content">
+                  <h4>Important dates</h4>
+                  <p>
+                    Submission deadlines and notification dates.
+                  </p>
+                  <a href="YOUR_DATES_URL">
+                    View dates →
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      
     <section id="organization">
       <div class="container">
         <p class="section-kicker">People behind the session</p>
@@ -930,7 +777,6 @@
             Explore previous editions of DeepXplain, including our programs, accepted papers, and other activities.
           </p>
           <div class="committee-grid">
-      
             <!-- DeepXplain 2025 -->
             <article class="person-card">
               <div class="person-photo">
@@ -947,7 +793,6 @@
                 Visit website ↗
               </a>
             </article>
-      
           </div>
         </div>
       </section>
@@ -957,7 +802,6 @@
     <div class="container">
       <p class="section-kicker">Conference information</p>
       <h2 class="section-heading">Venue</h2>
-  
       <div class="venue-box">
         <div>
           <h3>Cape Town International Convention Centre</h3>
@@ -977,7 +821,6 @@
       </div>
     </div>
   </section>
-
   </main>
 
   <footer>
